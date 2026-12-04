@@ -10,35 +10,50 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>경민지 집밥 레시피 🍳</title>
+  <title>경민지 레시피 🍳</title>
   <link rel="apple-touch-icon" href="icon.png" />
   <link rel="icon" href="icon.png" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: 'Noto Sans KR', sans-serif; background-color: #FFFDF9; color: #2D2A26; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      color: #3E2723;
+      background-color: #FFFDF5;
+      background-image:
+        linear-gradient(90deg, rgba(253, 230, 138, 0.22) 50%, transparent 50%),
+        linear-gradient(rgba(253, 230, 138, 0.22) 50%, transparent 50%);
+      background-size: 32px 32px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-jua { font-family: 'Jua', sans-serif; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .star-active { color: #F59E0B; }
     .star-inactive { color: #E5E7EB; }
+    .crayon-border { border: 2px solid #4A2E1B; box-shadow: 0 3px 0 #4A2E1B; }
+    .crayon-card { border: 2px solid #4A2E1B; box-shadow: 0 4px 0 #E6D5B8; }
   </style>
 </head>
 <body class="pb-24">
 
-  <!-- 상단 헤더 -->
-  <header class="sticky top-0 z-30 bg-[#FFFDF9]/95 backdrop-blur-md border-b border-orange-100 px-4 py-3">
+  <!-- 상단 헤더 (단조로운 짱구 크림·노랑 체크 테마) -->
+  <header class="sticky top-0 z-30 bg-[#FFFDF5]/95 backdrop-blur-md border-b-2 border-[#4A2E1B] px-4 py-3">
     <div class="max-w-xl mx-auto flex items-center justify-between">
-      <div>
-        <h1 class="text-xl font-black text-orange-600 flex items-center gap-1.5">
-          🍳 경민지 집밥 레시피
-        </h1>
-        <p class="text-xs text-stone-500 mt-0.5">경민 ❤️ 민지의 맛있는 요리 기록장</p>
+      <div class="flex items-center gap-2.5">
+        <img src="icon.png" onerror="this.style.display='none'" class="w-10 h-10 rounded-xl border-2 border-[#4A2E1B] object-cover bg-amber-100" />
+        <div>
+          <h1 class="font-jua text-2xl text-[#E53935] tracking-wide flex items-center gap-1">
+            경민지 레시피
+          </h1>
+          <p class="text-[11px] font-bold text-[#6D4C41] -mt-0.5">경민 ❤️ 민지의 오늘 뭐 먹지?</p>
+        </div>
       </div>
       <div class="flex items-center gap-2">
-        <button onclick="openAIModal()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold px-3 py-2 rounded-full flex items-center gap-1 transition shadow-sm">
+        <button onclick="openAIModal()" class="crayon-border bg-[#FFD54F] active:translate-y-0.5 text-[#3E2723] text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1 transition">
           ✨ AI 셰프
         </button>
-        <button onclick="openFormModal()" class="bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold px-3.5 py-2 rounded-full flex items-center gap-1 transition shadow-sm">
+        <button onclick="openFormModal()" class="crayon-border bg-[#EF5350] active:translate-y-0.5 text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1 transition">
           + 레시피
         </button>
       </div>
@@ -47,38 +62,561 @@
     <!-- 검색창 & 카테고리 -->
     <div class="max-w-xl mx-auto mt-3 space-y-2.5">
       <div class="relative">
-        <input type="text" id="searchInput" oninput="renderRecipes()" placeholder="요리 이름, 재료로 검색해보세요 (예: 계란, 김치, 떡볶이)"
-          class="w-full bg-white border border-orange-200 rounded-xl pl-9 pr-8 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 shadow-xs" />
-        <span class="absolute left-3 top-2.5 text-stone-400 text-sm">🔍</span>
-        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-2.5 text-stone-400 text-xs bg-stone-100 rounded-full w-5 h-5 flex items-center justify-center">✕</button>
+        <input type="text" id="searchInput" oninput="renderRecipes()" placeholder="요리 이름, 재료 검색 (예: 계란, 양배추, 야끼소바)"
+          class="w-full bg-white border-2 border-[#4A2E1B] rounded-xl pl-9 pr-8 py-2 text-sm focus:outline-none focus:bg-amber-50/40" />
+        <span class="absolute left-3 top-2.5 text-sm">🔍</span>
+        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-2 text-[#4A2E1B] text-xs bg-amber-100 rounded-full w-6 h-6 flex items-center justify-center font-bold">✕</button>
       </div>
 
       <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="categoryTabs">
-        <button onclick="setCategory('전체')" class="cat-btn active px-3 py-1 rounded-full text-xs font-bold bg-orange-500 text-white whitespace-nowrap">전체</button>
-        <button onclick="setCategory('한식')" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-orange-50 text-orange-800 whitespace-nowrap">🍚 한식</button>
-        <button onclick="setCategory('일식·중식')" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-orange-50 text-orange-800 whitespace-nowrap">🍜 일식·중식</button>
-        <button onclick="setCategory('양식·분식')" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-orange-50 text-orange-800 whitespace-nowrap">🍝 양식·분식</button>
-        <button onclick="setCategory('초간단·안주')" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-orange-50 text-orange-800 whitespace-nowrap">🍺 초간단·안주</button>
-        <button onclick="setCategory('AI추천')" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-orange-50 text-orange-800 whitespace-nowrap">🤖 AI추천</button>
+        <button onclick="setCategory('전체')" class="cat-btn active px-3.5 py-1 rounded-full text-xs font-bold bg-[#EF5350] text-white border-2 border-[#4A2E1B] whitespace-nowrap">전체</button>
+        <button onclick="setCategory('한식')" class="cat-btn px-3 py-1 rounded-full text-xs font-bold bg-white text-[#4A2E1B] border-2 border-[#4A2E1B] whitespace-nowrap">🍚 한식</button>
+        <button onclick="setCategory('일식·중식')" class="cat-btn px-3 py-1 rounded-full text-xs font-bold bg-white text-[#4A2E1B] border-2 border-[#4A2E1B] whitespace-nowrap">🍜 일식·중식</button>
+        <button onclick="setCategory('양식·분식')" class="cat-btn px-3 py-1 rounded-full text-xs font-bold bg-white text-[#4A2E1B] border-2 border-[#4A2E1B] whitespace-nowrap">🍝 양식·분식</button>
+        <button onclick="setCategory('초간단·안주')" class="cat-btn px-3 py-1 rounded-full text-xs font-bold bg-white text-[#4A2E1B] border-2 border-[#4A2E1B] whitespace-nowrap">🍺 초간단·안주</button>
+        <button onclick="setCategory('AI추천')" class="cat-btn px-3 py-1 rounded-full text-xs font-bold bg-white text-[#4A2E1B] border-2 border-[#4A2E1B] whitespace-nowrap">🤖 AI추천</button>
       </div>
     </div>
   </header>
 
-  <!-- 메인 콘텐츠 (레시피 카드 리스트) -->
+  <!-- 메인 콘텐츠 -->
   <main class="max-w-xl mx-auto px-4 pt-4">
     <div class="flex justify-between items-center mb-3">
-      <span id="recipeCount" class="text-xs font-semibold text-stone-500">불러오는 중...</span>
-      <select id="sortSelect" onchange="renderRecipes()" class="text-xs bg-transparent text-stone-600 font-medium focus:outline-none">
+      <span id="recipeCount" class="text-xs font-bold text-[#5D4037]">레시피 확인 중...</span>
+      <select id="sortSelect" onchange="renderRecipes()" class="text-xs bg-white border border-[#4A2E1B] rounded-lg px-2 py-1 text-[#3E2723] font-bold focus:outline-none">
         <option value="latest">최신 등록순</option>
         <option value="rating">별점 높은순 ⭐</option>
       </select>
     </div>
 
-    <!-- 로딩 스피너 -->
-    <div id="loadingBox" class="py-16 text-center">
-      <div class="inline-block w-8 h-8 border-4 border-orange-200 border-t-orange-500 rounded-full animate-spin"></div>
-      <p class="text-xs text-stone-500 mt-3">레시피북을 펼치는 중...</p>
+    <!-- 로딩 및 오류 진단 박스 -->
+    <div id="loadingBox" class="py-14 px-4 text-center bg-white rounded-2xl crayon-card">
+      <div class="inline-block w-8 h-8 border-4 border-amber-200 border-t-[#EF5350] rounded-full animate-spin"></div>
+      <p class="text-xs font-bold text-[#5D4037] mt-3">레시피북을 펼치는 중...</p>
     </div>
 
-    <!-- 레시피 목록 그리드 -->
-    <div id="recipeList" class="grid grid-cols-1 sm:
+    <!-- 레시피 카드 목록 -->
+    <div id="recipeList" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+    <!-- 빈 상태 안내 -->
+    <div id="emptyBox" class="hidden py-14 text-center bg-white rounded-2xl crayon-card">
+      <p class="text-3xl mb-2">🍳</p>
+      <p class="font-jua text-lg text-[#3E2723]">아직 등록된 레시피가 없어요!</p>
+      <p class="text-xs text-[#6D4C41] mt-1">우측 상단 [+ 레시피]나 [✨ AI 셰프]로 첫 요리를 적어보세요.</p>
+    </div>
+  </main>
+
+  <!-- 1. 레시피 상세 보기 모달 -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center">
+    <div class="bg-[#FFFDF5] w-full max-w-lg rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-[#4A2E1B] max-h-[90vh] overflow-y-auto p-5 shadow-xl relative">
+      <div class="flex justify-between items-start mb-3">
+        <div>
+          <span id="detCategory" class="inline-block text-[11px] font-bold bg-[#FFD54F] text-[#3E2723] border border-[#4A2E1B] px-2.5 py-0.5 rounded-full"></span>
+          <span id="detAuthor" class="inline-block text-[11px] font-bold text-[#6D4C41] ml-1.5"></span>
+          <h2 id="detTitle" class="font-jua text-2xl text-[#3E2723] mt-1"></h2>
+          <div id="detRating" class="text-sm mt-0.5 font-bold text-amber-600"></div>
+        </div>
+        <button onclick="closeModal('detailModal')" class="w-8 h-8 rounded-full bg-white border-2 border-[#4A2E1B] text-[#3E2723] flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <img id="detImage" src="" alt="요리 사진" class="hidden w-full h-56 object-cover rounded-2xl mb-4 border-2 border-[#4A2E1B]" />
+
+      <div class="space-y-3.5">
+        <div class="bg-[#FFF8E1] p-3.5 rounded-2xl border-2 border-[#4A2E1B]">
+          <h3 class="font-jua text-sm text-[#E65100] mb-1">🥕 준비 재료</h3>
+          <p id="detIngredients" class="text-sm text-[#3E2723] whitespace-pre-line leading-relaxed"></p>
+        </div>
+
+        <div class="bg-white p-3.5 rounded-2xl border-2 border-[#4A2E1B]">
+          <h3 class="font-jua text-sm text-[#2E7D32] mb-1">👩‍🍳 조리 순서</h3>
+          <p id="detSteps" class="text-sm text-[#3E2723] whitespace-pre-line leading-relaxed"></p>
+        </div>
+
+        <!-- AI 꿀팁 -->
+        <div class="border-2 border-[#4A2E1B] bg-[#E8F5E9] rounded-2xl p-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-[#1B5E20]">✨ 더 맛있게 만드는 AI 셰프 꿀팁</span>
+            <button id="askRecipeTipBtn" onclick="askRecipeTip()" class="text-xs bg-[#43A047] text-white border border-[#4A2E1B] font-bold px-3 py-1.5 rounded-lg">꿀팁 보기</button>
+          </div>
+          <div id="recipeTipResult" class="hidden mt-2.5 pt-2.5 border-t border-[#4A2E1B]/20 text-xs text-[#3E2723] whitespace-pre-line leading-relaxed"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 mt-5 pt-3">
+        <button onclick="editCurrentRecipe()" class="crayon-border py-2.5 rounded-xl bg-white text-[#3E2723] text-sm font-bold">✏️ 수정하기</button>
+        <button onclick="deleteCurrentRecipe()" class="crayon-border py-2.5 rounded-xl bg-[#FFCDD2] text-[#B71C1C] text-sm font-bold">🗑️ 삭제하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 레시피 등록/수정 모달 -->
+  <div id="formModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center">
+    <div class="bg-[#FFFDF5] w-full max-w-lg rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-[#4A2E1B] max-h-[92vh] overflow-y-auto p-5 shadow-xl">
+      <div class="flex justify-between items-center mb-4">
+        <h2 id="formModalTitle" class="font-jua text-xl text-[#E53935]">🍳 새 레시피 등록</h2>
+        <button onclick="closeModal('formModal')" class="w-8 h-8 rounded-full bg-white border-2 border-[#4A2E1B] text-[#3E2723] flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <form id="recipeForm" onsubmit="saveRecipe(event)" class="space-y-3.5">
+        <input type="hidden" id="editId" />
+
+        <div class="grid grid-cols-3 gap-2">
+          <div class="col-span-2">
+            <label class="block text-xs font-bold text-[#4A2E1B] mb-1">요리 이름 *</label>
+            <input type="text" id="fTitle" required placeholder="예: 초코비 말고 야끼소바"
+              class="w-full bg-white border-2 border-[#4A2E1B] rounded-xl px-3 py-2 text-sm focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#4A2E1B] mb-1">작성자</label>
+            <select id="fAuthor" class="w-full border-2 border-[#4A2E1B] rounded-xl px-2.5 py-2 text-sm bg-white font-bold">
+              <option value="민지">👩 민지</option>
+              <option value="경민">👨 경민</option>
+              <option value="함께">❤️ 함께</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-[#4A2E1B] mb-1">카테고리</label>
+            <select id="fCategory" class="w-full border-2 border-[#4A2E1B] rounded-xl px-3 py-2 text-sm bg-white font-bold">
+              <option value="한식">🍚 한식</option>
+              <option value="일식·중식">🍜 일식·중식</option>
+              <option value="양식·분식">🍝 양식·분식</option>
+              <option value="초간단·안주">🍺 초간단·안주</option>
+              <option value="AI추천">🤖 AI추천</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#4A2E1B] mb-1">우리의 별점</label>
+            <div id="starSelector" class="flex items-center gap-1 py-1 text-2xl cursor-pointer select-none">
+              <span onclick="setFormRating(1)">★</span>
+              <span onclick="setFormRating(2)">★</span>
+              <span onclick="setFormRating(3)">★</span>
+              <span onclick="setFormRating(4)">★</span>
+              <span onclick="setFormRating(5)">★</span>
+            </div>
+            <input type="hidden" id="fRating" value="5" />
+          </div>
+        </div>
+
+        <!-- 사진 첨부 -->
+        <div>
+          <label class="block text-xs font-bold text-[#4A2E1B] mb-1">📸 완성 사진 첨부</label>
+          <div class="flex items-center gap-3">
+            <label class="cursor-pointer bg-[#FFD54F] text-[#3E2723] text-xs font-bold px-3.5 py-2 rounded-xl border-2 border-[#4A2E1B]">
+              사진 고르기
+              <input type="file" id="fImageInput" accept="image/*" onchange="handleImageUpload(event)" class="hidden" />
+            </label>
+            <button type="button" id="removeImgBtn" onclick="removeUploadedImage()" class="hidden text-xs text-red-600 font-bold underline">사진 지우기</button>
+          </div>
+          <img id="fImagePreview" src="" class="hidden mt-2 w-full h-40 object-cover rounded-xl border-2 border-[#4A2E1B]" />
+          <input type="hidden" id="fImageBase64" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#4A2E1B] mb-1">🥕 재료 *</label>
+          <textarea id="fIngredients" rows="3" required placeholder="예: 양배추 1/4통, 참치캔 1개, 굴소스 1스푼"
+            class="w-full bg-white border-2 border-[#4A2E1B] rounded-xl px-3 py-2 text-sm focus:outline-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#4A2E1B] mb-1">👩‍🍳 조리 방법 *</label>
+          <textarea id="fSteps" rows="4" required placeholder="1. 양배추를 채 썬다.&#10;2. 팬에 노릇하게 굽는다."
+            class="w-full bg-white border-2 border-[#4A2E1B] rounded-xl px-3 py-2 text-sm focus:outline-none"></textarea>
+        </div>
+
+        <button type="submit" id="saveSubmitBtn" class="crayon-border w-full py-3 rounded-xl bg-[#EF5350] text-white font-bold text-sm">
+          레시피 저장하기
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Gemini AI 셰프 모달 -->
+  <div id="aiModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center">
+    <div class="bg-[#FFFDF5] w-full max-w-lg rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-[#4A2E1B] max-h-[90vh] overflow-y-auto p-5 shadow-xl">
+      <div class="flex justify-between items-center mb-2">
+        <h2 class="font-jua text-xl text-[#E65100]">✨ 경민지 AI 셰프</h2>
+        <button onclick="closeModal('aiModal')" class="w-8 h-8 rounded-full bg-white border-2 border-[#4A2E1B] text-[#3E2723] flex items-center justify-center font-bold">✕</button>
+      </div>
+      <p class="text-xs text-[#6D4C41] mb-3">냉장고 속 재료를 알려주거나 먹고 싶은 메뉴를 물어보세요!</p>
+
+      <div class="flex gap-1.5 mb-2 overflow-x-auto no-scrollbar">
+        <button onclick="setQuickPrompt('냉장고에 계란, 양배추, 참치캔이 있어. 초간단 저탄수 집밥 레시피 추천해줘!')" class="text-[11px] font-bold bg-white text-[#4A2E1B] border border-[#4A2E1B] px-2.5 py-1 rounded-full whitespace-nowrap">🥬 냉장고 파먹기</button>
+        <button onclick="setQuickPrompt('주말 저녁에 둘이 맥주 안주로 곁들이기 좋은 간단한 집밥 레시피 알려줘!')" class="text-[11px] font-bold bg-white text-[#4A2E1B] border border-[#4A2E1B] px-2.5 py-1 rounded-full whitespace-nowrap">🍺 주말 야식·안주</button>
+        <button onclick="setQuickPrompt('전자레인지로 10분 안에 만드는 초간단 집밥 요리 레시피 추천해줘!')" class="text-[11px] font-bold bg-white text-[#4A2E1B] border border-[#4A2E1B] px-2.5 py-1 rounded-full whitespace-nowrap">⚡ 10분 초간단</button>
+      </div>
+
+      <textarea id="aiPromptInput" rows="3" placeholder="예: 대패삼겹살이랑 숙주로 만들 수 있는 맛있는 저녁 레시피 알려줘!"
+        class="w-full bg-white border-2 border-[#4A2E1B] rounded-xl p-3 text-sm focus:outline-none"></textarea>
+
+      <button onclick="runAISearch()" id="aiSearchBtn" class="crayon-border w-full mt-2 py-2.5 rounded-xl bg-[#FFD54F] text-[#3E2723] font-bold text-sm">
+        AI 셰프에게 물어보기
+      </button>
+
+      <div id="aiResultBox" class="hidden mt-4 p-4 bg-white border-2 border-[#4A2E1B] rounded-2xl">
+        <div id="aiResultText" class="text-sm text-[#3E2723] whitespace-pre-line leading-relaxed"></div>
+        <button onclick="saveAIResultToForm()" class="crayon-border mt-3 w-full py-2 rounded-xl bg-[#C8E6C9] text-[#1B5E20] font-bold text-xs">
+          📝 이 내용 그대로 레시피북에 옮겨 적기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let allRecipes = [];
+    let currentCategory = '전체';
+    let selectedRecipe = null;
+    let lastAIReply = '';
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setFormRating(5);
+      fetchRecipes();
+    });
+
+    async function fetchRecipes() {
+      const box = document.getElementById('loadingBox');
+      if (!GAS_URL || GAS_URL.includes('여기에_웹앱_URL')) {
+        box.innerHTML = '<p class="text-sm text-red-600 font-bold">⚠️ index.html 맨 윗줄의 GAS_URL에 웹 앱 주소를 넣어주세요!</p>';
+        return;
+      }
+      try {
+        const res = await fetch(`${GAS_URL}?action=getAll`);
+        const text = await res.text();
+        let json;
+        try {
+          json = JSON.parse(text);
+        } catch (parseErr) {
+          box.innerHTML = '<p class="text-sm text-red-600 font-bold">⚠️ 구글 권한 오류입니다!<br><span class="text-xs font-normal text-stone-600">Apps Script [배포 관리]에서 액세스 권한을 반드시 <b>[모든 사용자]</b>로 설정해주세요.</span></p>';
+          return;
+        }
+
+        if (json.status === 'success') {
+          allRecipes = json.data || [];
+          box.classList.add('hidden');
+          renderRecipes();
+        } else {
+          box.innerHTML = `<p class="text-sm text-red-600 font-bold">⚠️ Apps Script 오류: ${json.message}</p>`;
+        }
+      } catch (e) {
+        box.innerHTML = `<p class="text-sm text-red-600 font-bold">⚠️ 연결 실패: ${e.message}<br><span class="text-xs font-normal text-stone-600">GAS_URL 주소 끝에 오타나 공백이 없는지 확인해주세요.</span></p>`;
+      }
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.textContent.includes(cat)) {
+          btn.className = 'cat-btn active px-3.5 py-1 rounded-full text-xs font-bold bg-[#EF5350] text-white border-2 border-[#4A2E1B] whitespace-nowrap';
+        } else {
+          btn.className = 'cat-btn px-3 py-1 rounded-full text-xs font-bold bg-white text-[#4A2E1B] border-2 border-[#4A2E1B] whitespace-nowrap';
+        }
+      });
+      renderRecipes();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      renderRecipes();
+    }
+
+    function renderRecipes() {
+      const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !keyword);
+
+      const sortBy = document.getElementById('sortSelect').value;
+
+      let filtered = allRecipes.filter(r => {
+        const matchCat = currentCategory === '전체' || r.category === currentCategory;
+        const matchKey = !keyword ||
+          String(r.title).toLowerCase().includes(keyword) ||
+          String(r.ingredients).toLowerCase().includes(keyword) ||
+          String(r.steps).toLowerCase().includes(keyword);
+        return matchCat && matchKey;
+      });
+
+      if (sortBy === 'rating') {
+        filtered.sort((a, b) => Number(b.rating) - Number(a.rating));
+      }
+
+      document.getElementById('recipeCount').textContent = `총 ${filtered.length}개의 레시피`;
+      const listEl = document.getElementById('recipeList');
+      const emptyEl = document.getElementById('emptyBox');
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      listEl.innerHTML = filtered.map(r => {
+        const stars = '⭐'.repeat(Number(r.rating) || 5);
+        const imgHtml = r.image
+          ? `<img src="${r.image}" class="w-full h-36 object-cover rounded-xl mb-2.5 border border-[#4A2E1B]/30 bg-amber-50" />`
+          : `<div class="w-full h-24 rounded-xl mb-2.5 bg-[#FFF8E1] border border-[#4A2E1B]/20 flex items-center justify-center text-3xl">🍳</div>`;
+
+        return `
+          <div onclick="openDetailModal('${r.id}')" class="bg-white rounded-2xl p-3.5 crayon-card hover:-translate-y-0.5 transition cursor-pointer flex flex-col justify-between">
+            <div>
+              ${imgHtml}
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span class="text-[10px] font-bold bg-[#FFD54F] text-[#3E2723] border border-[#4A2E1B] px-2 py-0.5 rounded-full">${r.category}</span>
+                <span class="text-[11px] font-bold text-[#6D4C41]">by ${r.author}</span>
+              </div>
+              <h3 class="font-jua text-lg text-[#3E2723] line-clamp-1">${r.title}</h3>
+              <p class="text-xs text-[#6D4C41] line-clamp-1 mt-0.5">재료: ${r.ingredients}</p>
+            </div>
+            <div class="mt-2.5 pt-2 border-t border-amber-100 flex items-center justify-between">
+              <span class="text-xs">${stars}</span>
+              <span class="text-[10px] text-stone-400">${r.updatedAt || ''}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openDetailModal(id) {
+      selectedRecipe = allRecipes.find(r => String(r.id) === String(id));
+      if (!selectedRecipe) return;
+
+      document.getElementById('detCategory').textContent = selectedRecipe.category;
+      document.getElementById('detAuthor').textContent = `작성: ${selectedRecipe.author} · ${selectedRecipe.updatedAt || ''}`;
+      document.getElementById('detTitle').textContent = selectedRecipe.title;
+      document.getElementById('detRating').textContent = '⭐'.repeat(Number(selectedRecipe.rating) || 5) + ` (${selectedRecipe.rating}점)`;
+      document.getElementById('detIngredients').textContent = selectedRecipe.ingredients;
+      document.getElementById('detSteps').textContent = selectedRecipe.steps;
+
+      const imgEl = document.getElementById('detImage');
+      if (selectedRecipe.image) {
+        imgEl.src = selectedRecipe.image;
+        imgEl.classList.remove('hidden');
+      } else {
+        imgEl.classList.add('hidden');
+      }
+
+      document.getElementById('recipeTipResult').classList.add('hidden');
+      document.getElementById('recipeTipResult').textContent = '';
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    function openFormModal(isEdit = false) {
+      document.getElementById('formModalTitle').textContent = isEdit ? '✏️ 레시피 수정하기' : '🍳 새 레시피 등록';
+      if (!isEdit) {
+        document.getElementById('recipeForm').reset();
+        document.getElementById('editId').value = '';
+        setFormRating(5);
+        removeUploadedImage();
+      }
+      document.getElementById('formModal').classList.remove('hidden');
+    }
+
+    function editCurrentRecipe() {
+      if (!selectedRecipe) return;
+      closeModal('detailModal');
+      document.getElementById('editId').value = selectedRecipe.id;
+      document.getElementById('fTitle').value = selectedRecipe.title;
+      document.getElementById('fAuthor').value = selectedRecipe.author || '민지';
+      document.getElementById('fCategory').value = selectedRecipe.category || '한식';
+      setFormRating(Number(selectedRecipe.rating) || 5);
+      document.getElementById('fIngredients').value = selectedRecipe.ingredients;
+      document.getElementById('fSteps').value = selectedRecipe.steps;
+
+      if (selectedRecipe.image) {
+        document.getElementById('fImageBase64').value = selectedRecipe.image;
+        document.getElementById('fImagePreview').src = selectedRecipe.image;
+        document.getElementById('fImagePreview').classList.remove('hidden');
+        document.getElementById('removeImgBtn').classList.remove('hidden');
+      } else {
+        removeUploadedImage();
+      }
+
+      openFormModal(true);
+    }
+
+    function setFormRating(val) {
+      document.getElementById('fRating').value = val;
+      const stars = document.querySelectorAll('#starSelector span');
+      stars.forEach((s, idx) => {
+        s.className = idx < val ? 'star-active' : 'star-inactive';
+      });
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const MAX_WIDTH = 420;
+          const scale = MAX_WIDTH / img.width;
+          canvas.width = MAX_WIDTH;
+          canvas.height = img.height * scale;
+
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          const compressedBase64 = canvas.toDataURL('image/jpeg', 0.65);
+          document.getElementById('fImageBase64').value = compressedBase64;
+          document.getElementById('fImagePreview').src = compressedBase64;
+          document.getElementById('fImagePreview').classList.remove('hidden');
+          document.getElementById('removeImgBtn').classList.remove('hidden');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeUploadedImage() {
+      document.getElementById('fImageInput').value = '';
+      document.getElementById('fImageBase64').value = '';
+      document.getElementById('fImagePreview').src = '';
+      document.getElementById('fImagePreview').classList.add('hidden');
+      document.getElementById('removeImgBtn').classList.add('hidden');
+    }
+
+    async function saveRecipe(e) {
+      e.preventDefault();
+      const btn = document.getElementById('saveSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = '저장하는 중...';
+
+      const id = document.getElementById('editId').value;
+      const payload = {
+        action: id ? 'update' : 'add',
+        id: id,
+        title: document.getElementById('fTitle').value.trim(),
+        author: document.getElementById('fAuthor').value,
+        category: document.getElementById('fCategory').value,
+        rating: document.getElementById('fRating').value,
+        ingredients: document.getElementById('fIngredients').value.trim(),
+        steps: document.getElementById('fSteps').value.trim(),
+        image: document.getElementById('fImageBase64').value
+      };
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (json.status === 'success') {
+          closeModal('formModal');
+          await fetchRecipes();
+        } else {
+          alert('저장 실패: ' + json.message);
+        }
+      } catch (err) {
+        alert('오류가 발생했습니다: ' + err);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '레시피 저장하기';
+      }
+    }
+
+    async function deleteCurrentRecipe() {
+      if (!selectedRecipe) return;
+      if (!confirm(`'${selectedRecipe.title}' 레시피를 정말 삭제할까요?`)) return;
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'delete', id: selectedRecipe.id })
+        });
+        const json = await res.json();
+        if (json.status === 'success') {
+          closeModal('detailModal');
+          await fetchRecipes();
+        } else {
+          alert('삭제 실패: ' + json.message);
+        }
+      } catch (err) {
+        alert('삭제 중 오류: ' + err);
+      }
+    }
+
+    function openAIModal() {
+      document.getElementById('aiModal').classList.remove('hidden');
+    }
+
+    function setQuickPrompt(text) {
+      document.getElementById('aiPromptInput').value = text;
+    }
+
+    async function runAISearch() {
+      const userQ = document.getElementById('aiPromptInput').value.trim();
+      if (!userQ) return alert('질문이나 재료를 입력해주세요!');
+
+      const btn = document.getElementById('aiSearchBtn');
+      btn.disabled = true;
+      btn.textContent = 'AI 셰프가 레시피 구상 중... 🍳';
+
+      const prompt = `너는 다정하고 센스 있는 집밥 요리 연구가야. 다음 요청에 맞춰 집에서 만들기 좋은 레시피를 [요리명], [재료], [조리 순서], [꿀팁] 형식으로 깔끔하게 정리해서 알려줘.\n\n요청: ${userQ}`;
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'askAI', prompt: prompt })
+        });
+        const json = await res.json();
+        if (json.status === 'success') {
+          lastAIReply = json.reply;
+          document.getElementById('aiResultText').textContent = lastAIReply;
+          document.getElementById('aiResultBox').classList.remove('hidden');
+        } else {
+          alert(json.message);
+        }
+      } catch (err) {
+        alert('AI 요청 오류: ' + err);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'AI 셰프에게 물어보기';
+      }
+    }
+
+    function saveAIResultToForm() {
+      closeModal('aiModal');
+      openFormModal(false);
+      document.getElementById('fCategory').value = 'AI추천';
+      document.getElementById('fSteps').value = lastAIReply;
+    }
+
+    async function askRecipeTip() {
+      if (!selectedRecipe) return;
+      const btn = document.getElementById('askRecipeTipBtn');
+      const resBox = document.getElementById('recipeTipResult');
+      btn.disabled = true;
+      btn.textContent = '생각 중...';
+
+      const prompt = `집밥 레시피 '${selectedRecipe.title}'(재료: ${selectedRecipe.ingredients})를 더 맛있게 만드는 핵심 비법 2가지와, 재료가 없을 때 쓸 수 있는 대체 재료를 짧고 보기 좋게 알려줘.`;
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'askAI', prompt: prompt })
+        });
+        const json = await res.json();
+        if (json.status === 'success') {
+          resBox.textContent = json.reply;
+          resBox.classList.remove('hidden');
+        } else {
+          alert(json.message);
+        }
+      } catch (err) {
+        alert('오류: ' + err);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '꿀팁 보기';
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
